@@ -1,15 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
-
   <ItemGroup>
-    <PackageReference Include="MongoDB.EntityFrameworkCore" Version="9.0.0" />
-    <PackageReference Include="Quartz.AspNetCore" Version="3.14.0" />
-    <PackageReference Include="SequentialGuid" Version="4.0.6" />
+    <PackageReference Include="MongoDB.EntityFrameworkCore" Version="11.0.0" />
+    <PackageReference Include="Quartz.AspNetCore" Version="3.22.14" />
+    <PackageReference Include="SequentialGuid" Version="7.0.0" />
   </ItemGroup>
 
   <ItemGroup>
