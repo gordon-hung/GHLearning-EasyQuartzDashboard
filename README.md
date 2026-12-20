@@ -1,33 +1,61 @@
-# GHLearning-EasyQuartzDashboard
-[![.NET](https://github.com/gordon-hung/GHLearning-EasyQuartzDashboard/actions/workflows/dotnet.yml/badge.svg?branch=master)](https://github.com/gordon-hung/GHLearning-EasyQuartzDashboard/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/GHLearning-EasyQuartzDashboard) [![codecov](https://codecov.io/gh/gordon-hung/GHLearning-EasyQuartzDashboard/graph/badge.svg?token=OZYAualf9y)](https://codecov.io/gh/gordon-hung/GHLearning-EasyQuartzDashboard)
+# ghlearning-easyquartzdashboard
 
-## Purpose and Scope
-GHLearning-EasyQuartzDashboard is a .NET application that provides a web-based dashboard for managing and monitoring Quartz.NET jobs. The system offers a comprehensive interface for job scheduling, execution tracking, and management while following Clean Architecture principles for maintainability and testability.
+[![.NET](https://github.com/gordon-hung/ghlearning-easyquartzdashboard/actions/workflows/dotnet.yml/badge.svg?branch=master)](https://github.com/gordon-hung/ghlearning-easyquartzdashboard/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easyquartzdashboard) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-easyquartzdashboard/graph/badge.svg?token=OZYAualf9y)](https://codecov.io/gh/gordon-hung/ghlearning-easyquartzdashboard)
 
-This overview document introduces the system's core capabilities, architectural approach, and major components. For more detailed information about the system architecture, see Architecture, and for specific details on Quartz.NET integration, refer to Quartz Integration.
+**English** | [繁體中文](README.zh-TW.md)
 
-## System Architecture
-GHLearning-EasyQuartzDashboard follows Clean Architecture principles with clearly separated layers and dependencies flowing inward toward the domain core. 
-The application is structured into five main projects:
-| Project  | Description  | Responsibility |
-|:--------|:--------|:--------|
-| Web   | Presentation layer   | User interface, controllers, views, API endpoints    |
-| Application   | Application layer   | Use cases, business logic orchestration, request handlers    |
-| Core   | 	Domain layer   | Business rules, domain entities, repository interfaces    |
-| Infrastructure   | Infrastructure layer   | External concerns, repository implementations, data access    |
-| SharedKernel   | 	Cross-cutting concerns   | Common utilities, extensions, shared components    |
+## Purpose and scope
+
+GHLearning-EasyQuartzDashboard is a .NET web application that provides a **dashboard for managing and monitoring Quartz.NET jobs**. It offers job scheduling, execution tracking and management, and follows Clean Architecture for maintainability and testability.
+
+Job and scheduler events are captured by Quartz listeners (`QuartzJobListener`, `QuartzSchedulerListener`) and pushed to the browser in real time through a **SignalR** hub (`/schedulerHub`). Job definitions are stored in **MongoDB** through EF Core.
+
+## System architecture
+
+Dependencies flow inward toward the domain core. The application is split into five projects:
+
+| Project | Layer | Responsibility |
+|:--|:--|:--|
+| Web | Presentation | User interface, controllers, views, SignalR hub, job handlers and listeners |
+| Application | Application | Use cases, business logic orchestration, MediatR request handlers |
+| Core | Domain | Business rules, domain entities, repository interfaces |
+| Infrastructure | Infrastructure | Repository implementations, data access (EF Core + MongoDB), Quartz hosted service and job factory |
+| SharedKernel | Cross-cutting | Common utilities and shared components |
+
+## Tech stack
+
+- .NET 11 / ASP.NET Core MVC + SignalR
+- Quartz.NET 3.x (`Quartz`, `Quartz.AspNetCore`)
+- MediatR 12, EF Core with the MongoDB provider
+- OpenTelemetry (OTLP, Prometheus), health checks at `/live` and `/healthz`
+- xUnit + NSubstitute
+
+## Getting started
+
+Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and MongoDB (connection string in `src/GHLearning.EasyQuartzDashboard.Web/appsettings.json`).
+
+```bash
+dotnet restore
+dotnet build
+dotnet test
+dotnet run --project src/GHLearning.EasyQuartzDashboard.Web
+```
 
 ## Summary
-GHLearning-EasyQuartzDashboard provides a comprehensive solution for Quartz.NET job management with a clean, maintainable architecture. The system demonstrates best practices in .NET application development, including:
+
+The project shows best practices in .NET application development:
 
 - Clean Architecture for separation of concerns
-- Mediator pattern for handling requests
-- Repository pattern for data access
-- Integration with modern technologies for scheduling, persistence, and monitoring
-
-The following sections of this wiki provide more detailed information about specific aspects of the system.
+- The mediator pattern for handling requests
+- The repository pattern for data access
+- Integration with modern technologies for scheduling, persistence and monitoring
 
 ## Sources
+
 - [Quartz.NET](https://www.quartz-scheduler.net/)
-- [Quartz.Net 持久化及 SignalR Core Dashboard的作法](https://dotblogs.com.tw/nethawk/2024/10/02/quartz-net-dashboard)
-- [[ASP.NET Core] 將 Quartz.Net 排程作業 Host 於 ASP.NET Core 網站中，並以 SignalR 實現 Dashboard 頁面](https://dotblogs.com.tw/wasichris/2020/12/16/172524)
+- [Quartz.NET persistence and a SignalR Core dashboard (Chinese)](https://dotblogs.com.tw/nethawk/2024/10/02/quartz-net-dashboard)
+- [Hosting Quartz.NET jobs in ASP.NET Core with a SignalR dashboard (Chinese)](https://dotblogs.com.tw/wasichris/2020/12/16/172524)
+
+## For AI agents
+
+See [AGENTS.md](AGENTS.md) for repository conventions and commands.
