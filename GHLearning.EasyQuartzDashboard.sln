@@ -21,6 +21,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.EasyQuartzDashbo
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.EasyQuartzDashboard.InfrastructureTest", "test\GHLearning.EasyQuartzDashboard.InfrastructureTest\GHLearning.EasyQuartzDashboard.InfrastructureTest.csproj", "{BF57965C-57F6-303C-9C32-57EA470FB296}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.EasyQuartzDashboard.WebTest", "test\GHLearning.EasyQuartzDashboard.WebTest\GHLearning.EasyQuartzDashboard.WebTest.csproj", "{9B06B04A-21C1-50A8-BA58-181E0AB3682B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,10 @@ Global
 		{BF57965C-57F6-303C-9C32-57EA470FB296}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BF57965C-57F6-303C-9C32-57EA470FB296}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BF57965C-57F6-303C-9C32-57EA470FB296}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9B06B04A-21C1-50A8-BA58-181E0AB3682B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B06B04A-21C1-50A8-BA58-181E0AB3682B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B06B04A-21C1-50A8-BA58-181E0AB3682B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B06B04A-21C1-50A8-BA58-181E0AB3682B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -67,6 +73,7 @@ Global
 		{936056DB-826F-4FC8-BADF-A72858E6BC55} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{6C30D184-2D61-4B8A-A846-EFDA81EAA9ED} = {D7CE37CC-08E6-4EFB-8B73-E05648EA8943}
 		{BF57965C-57F6-303C-9C32-57EA470FB296} = {D7CE37CC-08E6-4EFB-8B73-E05648EA8943}
+		{9B06B04A-21C1-50A8-BA58-181E0AB3682B} = {D7CE37CC-08E6-4EFB-8B73-E05648EA8943}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {AC07EB65-4C93-4F1E-BC89-3F27A770C5C7}

@@ -27,6 +27,7 @@ The README explains what this sample demonstrates, how it is organised and how t
   - `src/GHLearning.EasyQuartzDashboard.Web/GHLearning.EasyQuartzDashboard.Web.csproj` (web)
   - `test/GHLearning.EasyQuartzDashboard.ApplicationTest/GHLearning.EasyQuartzDashboard.ApplicationTest.csproj` (tests)
   - `test/GHLearning.EasyQuartzDashboard.InfrastructureTest/GHLearning.EasyQuartzDashboard.InfrastructureTest.csproj` (tests)
+  - `test/GHLearning.EasyQuartzDashboard.WebTest/GHLearning.EasyQuartzDashboard.WebTest.csproj` (tests)
 
 ## Build and test
 
@@ -35,6 +36,8 @@ dotnet restore
 dotnet build
 dotnet test
 ```
+
+Tests must stay isolated: never connect to a real MongoDB server or persistent Quartz job store, OpenTelemetry collector or any other external service. Replace clients with substitutes or in-memory implementations, and start the app through `IsolatedAppFactory`. Keep line coverage at 80% or above, and make sure `dotnet build` succeeds without new warnings.
 
 CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/dotnet.yml`. Keep the `dotnet-version` in every workflow in line with the target framework.
 
