@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="MongoDB.EntityFrameworkCore" Version="11.0.0" />
+    <PackageReference Include="Quartz.AspNetCore" Version="3.22.14" />
+    <PackageReference Include="SequentialGuid" Version="7.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GHLearning.QuartzDashboardSample.Core\GHLearning.QuartzDashboardSample.Core.csproj" />
+    <ProjectReference Include="..\GHLearning.QuartzDashboardSample.SharedKernel\GHLearning.QuartzDashboardSample.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>

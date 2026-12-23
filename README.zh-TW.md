@@ -1,12 +1,12 @@
-# ghlearning-easyquartzdashboard
+# ghlearning-quartz-dashboard-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-easyquartzdashboard/actions/workflows/dotnet.yml/badge.svg?branch=master)](https://github.com/gordon-hung/ghlearning-easyquartzdashboard/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easyquartzdashboard) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-easyquartzdashboard/graph/badge.svg?token=OZYAualf9y)](https://codecov.io/gh/gordon-hung/ghlearning-easyquartzdashboard)
+[![.NET](https://github.com/gordon-hung/ghlearning-quartz-dashboard-sample/actions/workflows/dotnet.yml/badge.svg?branch=master)](https://github.com/gordon-hung/ghlearning-quartz-dashboard-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-quartz-dashboard-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-quartz-dashboard-sample/graph/badge.svg?token=OZYAualf9y)](https://codecov.io/gh/gordon-hung/ghlearning-quartz-dashboard-sample)
 
 [English](README.md) | **繁體中文**
 
 ## 目的與範圍
 
-GHLearning-EasyQuartzDashboard 是一個 .NET 網頁應用程式，提供 **管理與監控 Quartz.NET 任務的儀表板**。它提供任務排程、執行追蹤與管理功能，並遵循 Clean Architecture 以提升可維護性與可測試性。
+GHLearning.QuartzDashboardSample 是一個 .NET 網頁應用程式，提供 **管理與監控 Quartz.NET 任務的儀表板**。它提供任務排程、執行追蹤與管理功能，並遵循 Clean Architecture 以提升可維護性與可測試性。
 
 任務與排程器事件由 Quartz listener（`QuartzJobListener`、`QuartzSchedulerListener`）擷取，並透過 **SignalR** hub（`/schedulerHub`）即時推送到瀏覽器。任務定義以 EF Core 儲存於 **MongoDB**。
 
@@ -32,13 +32,13 @@ GHLearning-EasyQuartzDashboard 是一個 .NET 網頁應用程式，提供 **管�
 
 ## 快速開始
 
-需求：[.NET 11 SDK](https://dotnet.microsoft.com/download) 與 MongoDB（連線字串見 `src/GHLearning.EasyQuartzDashboard.Web/appsettings.json`）。
+需求：[.NET 11 SDK](https://dotnet.microsoft.com/download) 與 MongoDB（連線字串見 `src/GHLearning.QuartzDashboardSample.Web/appsettings.json`）。
 
 ```bash
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.EasyQuartzDashboard.Web
+dotnet run --project src/GHLearning.QuartzDashboardSample.Web
 ```
 
 ## 總結
